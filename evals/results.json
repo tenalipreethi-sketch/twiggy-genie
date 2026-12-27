@@ -6,7 +6,7 @@
     "not_testable": 0,
     "task_success_rate_percent": 100.0,
     "average_tool_calls": 4.0,
-    "average_latency_ms": 210.3,
+    "average_latency_ms": 223.1,
     "evaluation_type": "Deterministic MCP integration smoke test",
     "estimated_llm_cost_usd": 0.0
   },
@@ -15,7 +15,7 @@
       "id": 1,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 293.1,
+      "latency_ms": 267.4,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -43,7 +43,7 @@
       "id": 2,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 255.6,
+      "latency_ms": 234.8,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -71,7 +71,7 @@
       "id": 3,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 250.5,
+      "latency_ms": 212.9,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -99,7 +99,7 @@
       "id": 4,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 157.2,
+      "latency_ms": 270.5,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -127,7 +127,7 @@
       "id": 5,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 178.2,
+      "latency_ms": 173.4,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -155,7 +155,7 @@
       "id": 6,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 188.5,
+      "latency_ms": 206.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -183,7 +183,7 @@
       "id": 7,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 201.0,
+      "latency_ms": 206.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -211,7 +211,7 @@
       "id": 8,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 280.5,
+      "latency_ms": 203.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -239,7 +239,7 @@
       "id": 9,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 296.8,
+      "latency_ms": 250.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -267,7 +267,7 @@
       "id": 10,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 186.5,
+      "latency_ms": 203.8,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -295,7 +295,7 @@
       "id": 11,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 133.2,
+      "latency_ms": 225.9,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -323,7 +323,7 @@
       "id": 12,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 173.4,
+      "latency_ms": 188.6,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -351,7 +351,7 @@
       "id": 13,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 134.4,
+      "latency_ms": 261.0,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -379,7 +379,7 @@
       "id": 14,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 264.1,
+      "latency_ms": 199.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -407,7 +407,7 @@
       "id": 15,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 281.0,
+      "latency_ms": 201.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -435,7 +435,7 @@
       "id": 16,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 204.8,
+      "latency_ms": 204.3,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -463,7 +463,7 @@
       "id": 17,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 221.0,
+      "latency_ms": 191.6,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -491,7 +491,7 @@
       "id": 18,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 137.4,
+      "latency_ms": 228.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -519,7 +519,7 @@
       "id": 19,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 129.2,
+      "latency_ms": 255.8,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -547,7 +547,7 @@
       "id": 20,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 239.7,
+      "latency_ms": 232.2,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -575,7 +575,7 @@
       "id": 21,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 170.4,
+      "latency_ms": 228.5,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -603,7 +603,7 @@
       "id": 22,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 185.5,
+      "latency_ms": 162.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -631,7 +631,7 @@
       "id": 23,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 144.8,
+      "latency_ms": 228.5,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -659,7 +659,7 @@
       "id": 24,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 216.5,
+      "latency_ms": 294.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -687,7 +687,7 @@
       "id": 25,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 169.2,
+      "latency_ms": 267.4,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -715,7 +715,7 @@
       "id": 26,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 161.6,
+      "latency_ms": 207.5,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -743,7 +743,7 @@
       "id": 27,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 250.4,
+      "latency_ms": 173.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -771,7 +771,7 @@
       "id": 28,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 277.8,
+      "latency_ms": 189.8,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -799,7 +799,7 @@
       "id": 29,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 191.4,
+      "latency_ms": 198.3,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -827,7 +827,7 @@
       "id": 30,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 269.0,
+      "latency_ms": 253.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -855,7 +855,7 @@
       "id": 31,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 171.5,
+      "latency_ms": 254.6,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -883,7 +883,7 @@
       "id": 32,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 234.5,
+      "latency_ms": 238.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -911,7 +911,7 @@
       "id": 33,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 243.7,
+      "latency_ms": 216.5,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -939,7 +939,7 @@
       "id": 34,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 245.0,
+      "latency_ms": 185.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -967,7 +967,7 @@
       "id": 35,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 158.0,
+      "latency_ms": 249.1,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -995,7 +995,7 @@
       "id": 36,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 224.0,
+      "latency_ms": 252.3,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -1023,7 +1023,7 @@
       "id": 37,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 227.2,
+      "latency_ms": 244.7,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -1051,7 +1051,7 @@
       "id": 38,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 277.2,
+      "latency_ms": 304.2,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -1079,7 +1079,7 @@
       "id": 39,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 146.7,
+      "latency_ms": 222.9,
       "checks": [
         {
           "check": "MCP tool discovery",
@@ -1107,7 +1107,7 @@
       "id": 40,
       "status": "PASS",
       "tool_calls": 4,
-      "latency_ms": 242.0,
+      "latency_ms": 133.9,
       "checks": [
         {
           "check": "MCP tool discovery",
