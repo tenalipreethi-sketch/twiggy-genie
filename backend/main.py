@@ -11,7 +11,7 @@ from backend.database import Base, engine, get_db
 from backend.models import User, Restaurant, Dish, CartItem, Order
 from backend.schemas import UserProfile, TokenResponse, CartRequest, OrderConfirmation
 from backend.auth import generate_token, get_current_user
-
+from backend.seed import seed_database
 
 app = FastAPI(
     title="Twiggy Genie API",
@@ -49,7 +49,9 @@ with engine.begin() as connection:
             "ALTER TABLE orders ADD COLUMN items JSON"
         ))
 
-
+@app.on_event("startup")
+def startup_event():
+    seed_database()
 # HOME
 @app.get("/")
 def home():
