@@ -30,7 +30,7 @@ The deterministic MCP integration smoke test was executed against all 40 dataset
 | Failed | 0 |
 | Smoke Test Success Rate | 100.0% |
 | Average MCP Tool Calls | 4.0 |
-| Average Latency | 210.3 ms |
+| Average Latency | 223.1 ms |
 | Estimated LLM Cost | $0.0000 |
 
 **Tested Operations:**
@@ -55,3 +55,4 @@ The following API safeguards were manually tested:
 6. Reusing a confirmation ID is rejected (HTTP 400).
 
 These are manual API checks, separate from the 40-intent MCP integration smoke test.
+
