@@ -19,13 +19,26 @@ curl.exe -s -X POST http://127.0.0.1:8000/api/eval/token `
 
 Pass the returned `token` as `Authorization: Bearer <token>` on `/mcp`.
 
-## Evaluation Results (30 Sample Intents)
+## Evaluation Results (40 Sample Intents)
 
-| Metric | Value |
-|---|---|
-| Intents Evaluated | 30 |
-| Task Success Rate | 100.0% |
-| Constraint Violations | 0 |
-| Avg Tool Calls | 2.0 |
-| Avg Latency | 95.0 ms |
-| Estimated Cost | $0.0000 (deterministic MCP harness) |
+The deterministic MCP integration smoke test was executed against all 40 dataset intent profiles.
+
+| Metric | Result |
+|---|---:|
+| Intents Evaluated | 40 |
+| Passed | 40 |
+| Failed | 0 |
+| Smoke Test Success Rate | 100.0% |
+| Average MCP Tool Calls | 4.0 |
+| Average Latency | 210.3 ms |
+| Estimated LLM Cost | $0.0000 |
+
+**Tested Operations:**
+- MCP tool discovery
+- Restaurant search
+- Menu retrieval
+- Cart retrieval
+
+**Evaluation Scope:** This is an MCP integration smoke test. It verifies successful execution of the tested operations across 40 user profiles. It does not measure natural-language understanding, dietary or allergen enforcement, full order completion, or end-to-end agent accuracy.
+
+Detailed results are available in `evals/results.json`, with the summary in `evals/summary.md`.

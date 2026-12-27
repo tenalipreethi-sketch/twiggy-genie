@@ -1,10 +1,14 @@
 # Twiggy Genie Evaluation Results
 
 | Metric | Value |
-|---|---|
-| Intents Evaluated | 30 |
-| Task Success Rate | 100.0% |
-| Constraint Violations | 0 |
-| Avg Tool Calls | 2.0 |
-| Avg Latency | 95.0 ms |
-| Estimated Cost | $0.0000 (deterministic MCP harness) |
+|---|---:|
+| Intents Evaluated | 40 |
+| Passed | 40 |
+| Failed | 0 |
+| Not Testable | 0 |
+| Smoke Test Success Rate | 100.0% |
+| Average Tool Calls | 4.0 |
+| Average Latency | 210.3 ms |
+| Estimated LLM Cost | $0.0000 |
+
+Note: This is an MCP integration smoke test. It does not measure natural-language understanding, dietary correctness, allergen enforcement, or full order completion.
