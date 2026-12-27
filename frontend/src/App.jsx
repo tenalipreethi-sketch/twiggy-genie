@@ -1,4 +1,3 @@
-﻿
 import { useState } from 'react'
 import './App.css'
 
@@ -21,19 +20,19 @@ const dishImages = import.meta.glob(
   }
 )
 
-function getDishImage(dishId, name, vegType = "") {
+function getDishImage(dishId, name, vegType = '') {
   const imagePath = `./assets/food/dishes/${dishId}.jpg`
 
   if (dishImages[imagePath]) {
     return dishImages[imagePath]
   }
 
-  const dish = (name || "").toLowerCase()
+  const dish = (name || '').toLowerCase()
 
-  if (dish.includes("biryani")) return biryaniImg
-  if (dish.includes("dosa")) return dosaImg
-  if (dish.includes("pizza")) return pizzaImg
-  if (dish.includes("burger")) return burgerImg
+  if (dish.includes('biryani')) return biryaniImg
+  if (dish.includes('dosa')) return dosaImg
+  if (dish.includes('pizza')) return pizzaImg
+  if (dish.includes('burger')) return burgerImg
 
   return defaultFoodImg
 }
@@ -199,7 +198,7 @@ function App() {
       }
 
       const confirmOrder = window.confirm(
-        `Order total: â‚¹${data.total}\nPlace this order?`
+        `Order total: \u20B9${data.total}\nPlace this order?`
       )
 
       if (!confirmOrder) return
@@ -306,249 +305,329 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>ðŸŒ¿ Twiggy Genie</h2>
-        <p>Your food, your way.</p>
+        <div className="brand">
+          <h2><span aria-hidden="true">{'\u{1F33F}'}</span> Twiggy Genie</h2>
+          <p>Your food, your way.</p>
+        </div>
 
-        <hr />
+        <nav className="sidebar-menu" aria-label="Main navigation">
+          <button
+            className="nav-item"
+            onClick={() => {
+              setShowCart(false)
+              setTrackingOrder(null)
+              setSelectedRestaurant(null)
+              setMessage('')
+            }}
+          >
+            Home
+          </button>
 
-        <p onClick={() => {
-          setShowCart(false)
-          setTrackingOrder(null)
-          setSelectedRestaurant(null)
-        }}>âŒ‚ Home</p>
+          <button
+            className="nav-item"
+            onClick={() => {
+              setShowCart(false)
+              setTrackingOrder(null)
+              searchRestaurants()
+            }}
+          >
+            Explore Restaurants
+          </button>
 
-        <p onClick={() => {
-          setShowCart(false)
-          setTrackingOrder(null)
-          searchRestaurants()
-        }}>ðŸ½ Explore Restaurants</p>
+          <button className="nav-item" onClick={viewCart}>
+            My Cart
+          </button>
 
-        <p onClick={viewCart}>ðŸ›’ My Cart</p>
-
-        <p onClick={() => {
-          setShowCart(false)
-          setSelectedRestaurant(null)
-          setTrackingOrder(null)
-        }}>ðŸ“¦ Track Order</p>
+          <button
+            className="nav-item"
+            onClick={() => {
+              setShowCart(false)
+              setSelectedRestaurant(null)
+              setTrackingOrder(null)
+            }}
+          >
+            Track Order
+          </button>
+        </nav>
 
         <div className="tracking-input">
+          <label htmlFor="order-id">Track an order</label>
           <input
+            id="order-id"
             type="number"
+            min="1"
             placeholder="Enter Order ID"
             value={orderIdInput}
             onChange={e => setOrderIdInput(e.target.value)}
           />
           <button onClick={() => trackOrder(orderIdInput)}>
-            Track
+            Track Order
           </button>
         </div>
 
-        <hr />
-        <p>ðŸ‘¤ Guest User</p>
+        <div className="profile">
+          <div className="profile-avatar" aria-hidden="true">TG</div>
+          <div>
+            <strong>Guest User</strong>
+            <small>{token ? 'Profile active' : 'Create your profile'}</small>
+          </div>
+        </div>
       </aside>
 
       <main className="main-content">
-        <header>
-          <h1>Welcome to Twiggy ðŸƒ</h1>
-          <p>Good food, good mood!</p>
+        <header className="page-header">
+          <div>
+            <p className="eyebrow">YOUR PERSONAL FOOD ASSISTANT</p>
+            <h1>Welcome to Twiggy Genie</h1>
+            <p className="header-subtitle">Good food, good mood!</p>
+          </div>
+          <span className="connection-status">
+            <span className="status-dot" />
+            {token ? 'Profile active' : 'Welcome'}
+          </span>
         </header>
 
         {!token && (
-          <section className="chat-section">
-            <h2>Create Your Food Profile</h2>
+          <section className="profile-form">
+            <div className="section-heading">
+              <p className="eyebrow">LET'S GET STARTED</p>
+              <h2>Create Your Food Profile</h2>
+              <p>Tell us your preferences to find suitable food options.</p>
+            </div>
 
-            <label>Diet Preference</label>
-            <select value={diet} onChange={e => setDiet(e.target.value)}>
-              <option value="veg">Vegetarian</option>
-              <option value="jain">Jain</option>
-              <option value="eggetarian">Eggetarian</option>
-              <option value="nonveg">Non-Vegetarian</option>
-            </select>
+            <div className="form-field">
+              <label htmlFor="diet">Diet Preference</label>
+              <select id="diet" value={diet} onChange={e => setDiet(e.target.value)}>
+                <option value="veg">Vegetarian</option>
+                <option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="nonveg">Non-Vegetarian</option>
+              </select>
+            </div>
 
-            <label>City</label>
-            <input
-              value={city}
-              onChange={e => setCity(e.target.value)}
-              placeholder="Enter city"
-            />
+            <div className="form-field">
+              <label htmlFor="city">City</label>
+              <input
+                id="city"
+                value={city}
+                onChange={e => setCity(e.target.value)}
+                placeholder="Enter city"
+              />
+            </div>
 
-            <label>Budget</label>
-            <input
-              type="number"
-              value={budget}
-              onChange={e => setBudget(e.target.value)}
-            />
+            <div className="form-field">
+              <label htmlFor="budget">Budget (INR)</label>
+              <input
+                id="budget"
+                type="number"
+                min="1"
+                value={budget}
+                onChange={e => setBudget(e.target.value)}
+              />
+            </div>
 
-            <label>Allergens (comma separated)</label>
-            <input
-              value={allergens}
-              onChange={e => setAllergens(e.target.value)}
-              placeholder="Example: peanuts, milk"
-            />
+            <div className="form-field">
+              <label htmlFor="allergens">Allergens (comma separated)</label>
+              <input
+                id="allergens"
+                value={allergens}
+                onChange={e => setAllergens(e.target.value)}
+                placeholder="Example: peanuts, milk"
+              />
+              <small>List any ingredients you need to avoid.</small>
+            </div>
 
-            <button onClick={createProfile}>Create Profile</button>
+            <button className="primary-button create-profile-button" onClick={createProfile}>
+              Create Profile
+            </button>
           </section>
         )}
 
         {token && (
           <>
-            <section className="welcome">
-              <h2>ðŸƒ What are you craving today?</h2>
-              <p>Tell Twiggy Genie what you love. We'll help you find it!</p>
+            <section className="welcome-panel">
+              <div>
+                <p className="eyebrow">FIND YOUR NEXT FAVOURITE</p>
+                <h2><span aria-hidden="true">{'\u{1F35C}'}</span> What are you craving today?</h2>
+                <p>Search restaurants and discover dishes around you.</p>
+              </div>
 
-              <div className="chat-input">
+              <div className="search-bar">
                 <input
                   placeholder="Search biryani, pizza, dosa..."
                   value={searchText}
                   onChange={e => setSearchText(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && searchRestaurants()}
                 />
-                <button onClick={searchRestaurants}>Search</button>
+                <button className="primary-button" onClick={searchRestaurants}>
+                  Search
+                </button>
               </div>
             </section>
 
-            {message && <p className="message">{message}</p>}
-
-            {loading && <p>Loading...</p>}
+            {message && <p className="status-message" role="status">{message}</p>}
+            {loading && <p className="loading-message">Loading...</p>}
 
             {showCart && (
-              <section className="chat-section">
-                <h2>ðŸ›’ My Cart</h2>
+              <section className="content-panel">
+                <div className="section-heading">
+                  <p className="eyebrow">YOUR SELECTION</p>
+                  <h2>My Cart</h2>
+                </div>
 
                 {cart?.items?.length ? (
                   <>
-                    {cart.items.map(item => (
-                      <div className="message" key={item.dish_id}>
-                        <img
-                          src={getDishImage(item.dish_id, item.name, item.veg_type)}
-                          alt={item.name}
-                          style={{
-                            width: '100%',
-                            maxWidth: '240px',
-                            height: '150px',
-                            objectFit: 'cover',
-                            borderRadius: '12px',
-                          }}
-                        />
-                        <h3>{item.name}</h3>
-                        <p>Dish ID: {item.dish_id}</p>
-                        <p>Quantity: {item.quantity}</p>
-                        <p>Price: â‚¹{item.price}</p>
-                        <p>Subtotal: â‚¹{item.subtotal}</p>
-                        <button onClick={() => removeCartItem(item.dish_id)}>
-                          Remove
-                        </button>
-                      </div>
-                    ))}
+                    <div className="item-grid">
+                      {cart.items.map(item => (
+                        <article className="food-card" key={item.dish_id}>
+                          <img
+                            src={getDishImage(item.dish_id, item.name, item.veg_type)}
+                            alt={item.name}
+                            className="food-image"
+                          />
+                          <div className="food-card-content">
+                            <h3>{item.name}</h3>
+                            <p>Dish ID: {item.dish_id}</p>
+                            <p>Quantity: {item.quantity}</p>
+                            <p>Price: {'\u20B9'}{item.price}</p>
+                            <p>Subtotal: {'\u20B9'}{item.subtotal}</p>
+                            <button className="secondary-button" onClick={() => removeCartItem(item.dish_id)}>
+                              Remove
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
 
-                    <h2>Total: â‚¹{cart.total}</h2>
-                    <button onClick={previewOrder}>Confirm Order</button>
+                    <div className="cart-summary">
+                      <h2>Total: {'\u20B9'}{cart.total}</h2>
+                      <button className="primary-button" onClick={previewOrder}>
+                        Confirm Order
+                      </button>
+                    </div>
                   </>
                 ) : (
-                  <p>Your cart is empty.</p>
+                  <p className="empty-state">Your cart is empty.</p>
                 )}
               </section>
             )}
 
             {trackingOrder && (
-              <section className="chat-section">
-                <h2>ðŸšš Order Tracking</h2>
-                <h3>Order ID: {trackingOrder.order_id}</h3>
-                <h3>Current Status: {trackingOrder.status}</h3>
-                <p>Total: â‚¹{trackingOrder.total}</p>
+              <section className="content-panel">
+                <div className="section-heading">
+                  <p className="eyebrow">ORDER UPDATES</p>
+                  <h2><span aria-hidden="true">{'\u{1F69A}'}</span> Order Tracking</h2>
+                </div>
 
-                <h3>Delivery Progress</h3>
+                <div className="tracking-summary">
+                  <h3>Order ID: {trackingOrder.order_id}</h3>
+                  <p className="current-status">Current Status: {trackingOrder.status}</p>
+                  <p>Total: {'\u20B9'}{trackingOrder.total}</p>
+                </div>
 
-                {statusSteps.map((step, index) => {
-                  const currentIndex = statusSteps.indexOf(trackingOrder.status)
+                <h3 className="progress-title">Delivery Progress</h3>
+                <div className="progress-list">
+                  {statusSteps.map((step, index) => {
+                    const currentIndex = statusSteps.indexOf(trackingOrder.status)
 
-                  return (
-                    <p key={step}>
-                      {index <= currentIndex ? 'âœ…' : 'â—‹'} {step.replaceAll('_', ' ')}
-                    </p>
-                  )
-                })}
+                    return (
+                      <div className={`progress-step ${index <= currentIndex ? 'completed' : ''}`} key={step}>
+                        <span className="progress-marker">
+                          {index <= currentIndex ? '\u2713' : '\u25CB'}
+                        </span>
+                        <span>{step.replaceAll('_', ' ')}</span>
+                      </div>
+                    )
+                  })}
+                </div>
 
-                <button onClick={() => trackOrder(trackingOrder.order_id)}>
-                  Refresh Tracking
-                </button>
-
-                <button onClick={advanceTracking}>
-                  Demo: Advance Next Status
-                </button>
+                <div className="button-row">
+                  <button className="secondary-button" onClick={() => trackOrder(trackingOrder.order_id)}>
+                    Refresh Tracking
+                  </button>
+                  <button className="primary-button" onClick={advanceTracking}>
+                    Demo: Advance Next Status
+                  </button>
+                </div>
               </section>
             )}
 
             {selectedRestaurant && !showCart && !trackingOrder && (
-              <section className="chat-section">
-                <h2>{selectedRestaurant.name} Menu</h2>
+              <section className="content-panel">
+                <div className="section-heading">
+                  <p className="eyebrow">FRESHLY PREPARED</p>
+                  <h2>{selectedRestaurant.name} Menu</h2>
+                </div>
 
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                  gap: '18px',
-                }}>
+                <div className="item-grid">
                   {menu.map(dish => (
-                    <div
-                      className="message"
-                      key={dish.id}
-                      style={{
-                        padding: '12px',
-                        borderRadius: '14px',
-                        overflow: 'hidden',
-                      }}
-                    >
+                    <article className="food-card" key={dish.id}>
                       <img
                         src={getDishImage(dish.id, dish.name, dish.veg_type)}
                         alt={dish.name}
-                        style={{
-                          width: '100%',
-                          height: '170px',
-                          objectFit: 'cover',
-                          borderRadius: '12px',
-                        }}
+                        className="food-image"
                       />
 
-                      <h3>{dish.name}</h3>
-                      <p>Dish ID: {dish.id}</p>
-                      <p>â‚¹{dish.price}</p>
-                      <p>{dish.veg_type}</p>
-                      <p>â­ {dish.rating}</p>
-
-                      <button onClick={() => addToCart(dish)}>
-                        Add to Cart
-                      </button>
-                    </div>
+                      <div className="food-card-content">
+                        <h3>{dish.name}</h3>
+                        <p>Dish ID: {dish.id}</p>
+                        <p className="food-price">{'\u20B9'}{dish.price}</p>
+                        <p>{dish.veg_type}</p>
+                        <p><span aria-hidden="true">{'\u2B50'}</span> {dish.rating}</p>
+                        <button className="primary-button" onClick={() => addToCart(dish)}>
+                          Add to Cart
+                        </button>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </section>
             )}
 
             {!showCart && !trackingOrder && !selectedRestaurant && (
-              <section className="chat-section">
-                <h2>ðŸ½ Explore Restaurants</h2>
+              <section className="content-panel">
+                <div className="section-heading">
+                  <p className="eyebrow">EXPLORE</p>
+                  <h2>Explore Restaurants</h2>
+                  <p>Search by dish or browse restaurants in {city}.</p>
+                </div>
 
-                {restaurants.map(restaurant => (
-                  <div className="message" key={restaurant.id}>
-                    <h3>{restaurant.name}</h3>
-                    <p>{restaurant.city} Â· {restaurant.cuisine}</p>
-                    <p>â­ {restaurant.rating}</p>
-                    <button onClick={() => openMenu(restaurant)}>
-                      View Menu
-                    </button>
+                {restaurants.length ? (
+                  <div className="restaurant-grid">
+                    {restaurants.map(restaurant => (
+                      <article className="restaurant-card" key={restaurant.id}>
+                        <div className="restaurant-card-icon" aria-hidden="true">
+                          {'\u{1F37D}'}
+                        </div>
+                        <div>
+                          <h3>{restaurant.name}</h3>
+                          <p>{restaurant.city} <span aria-hidden="true">{'\u00B7'}</span> {restaurant.cuisine}</p>
+                          <p><span aria-hidden="true">{'\u2B50'}</span> {restaurant.rating}</p>
+                        </div>
+                        <button className="secondary-button" onClick={() => openMenu(restaurant)}>
+                          View Menu
+                        </button>
+                      </article>
+                    ))}
                   </div>
-                ))}
+                ) : (
+                  <div className="empty-state">
+                    <p>No restaurants to display yet.</p>
+                    <p>Use the search bar above to find restaurants.</p>
+                  </div>
+                )}
               </section>
             )}
 
             {orderResult && (
-              <section className="chat-section">
-                <h2>ðŸŽ‰ Order placed successfully!</h2>
+              <section className="content-panel order-success">
+                <p className="eyebrow">THANK YOU</p>
+                <h2><span aria-hidden="true">{'\u{1F389}'}</span> Order placed successfully!</h2>
                 <h3>Order ID: {orderResult.order_id}</h3>
-                <p>Total: â‚¹{orderResult.total}</p>
+                <p>Total: {'\u20B9'}{orderResult.total}</p>
                 <p>Status: {orderResult.status}</p>
-                <button onClick={() => trackOrder(orderResult.order_id)}>
-                  ðŸšš Track This Order
+                <button className="primary-button" onClick={() => trackOrder(orderResult.order_id)}>
+                  Track This Order
                 </button>
               </section>
             )}
@@ -560,5 +639,3 @@ function App() {
 }
 
 export default App
-
-
