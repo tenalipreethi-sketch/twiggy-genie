@@ -1,41 +1,9 @@
+﻿
 import { useState } from 'react'
 import './App.css'
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const apiFetch = (path, options) => fetch(`${API_BASE_URL}${path}`, options)
-
-import biryaniImg from './assets/food/biryani.jpg'
-import dosaImg from './assets/food/dosa.jpg'
-import pizzaImg from './assets/food/pizza.jpg'
-import burgerImg from './assets/food/burger.jpg'
-import defaultFoodImg from './assets/food/default-food.jpg'
-
-// Automatically loads individual dish images when they exist.
-const dishImages = import.meta.glob(
-  './assets/food/dishes/*.jpg',
-  {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }
-)
-
-function getDishImage(dishId, name, vegType = '') {
-  const imagePath = `./assets/food/dishes/${dishId}.jpg`
-
-  if (dishImages[imagePath]) {
-    return dishImages[imagePath]
-  }
-
-  const dish = (name || '').toLowerCase()
-
-  if (dish.includes('biryani')) return biryaniImg
-  if (dish.includes('dosa')) return dosaImg
-  if (dish.includes('pizza')) return pizzaImg
-  if (dish.includes('burger')) return burgerImg
-
-  return defaultFoodImg
-}
 
 function App() {
   const [diet, setDiet] = useState('veg')
@@ -480,11 +448,6 @@ function App() {
                     <div className="item-grid">
                       {cart.items.map(item => (
                         <article className="food-card" key={item.dish_id}>
-                          <img
-                            src={getDishImage(item.dish_id, item.name, item.veg_type)}
-                            alt={item.name}
-                            className="food-image"
-                          />
                           <div className="food-card-content">
                             <h3>{item.name}</h3>
                             <p>Dish ID: {item.dish_id}</p>
@@ -562,12 +525,6 @@ function App() {
                 <div className="item-grid">
                   {menu.map(dish => (
                     <article className="food-card" key={dish.id}>
-                      <img
-                        src={getDishImage(dish.id, dish.name, dish.veg_type)}
-                        alt={dish.name}
-                        className="food-image"
-                      />
-
                       <div className="food-card-content">
                         <h3>{dish.name}</h3>
                         <p>Dish ID: {dish.id}</p>
