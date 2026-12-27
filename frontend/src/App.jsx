@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from 'react'
 import './App.css'
 
@@ -199,7 +199,7 @@ function App() {
       }
 
       const confirmOrder = window.confirm(
-        `Order total: ₹${data.total}\nPlace this order?`
+        `Order total: â‚¹${data.total}\nPlace this order?`
       )
 
       if (!confirmOrder) return
@@ -251,6 +251,21 @@ function App() {
       if (!response.ok) throw new Error(data.detail || 'Tracking failed')
 
       setTrackingOrder(data)
+
+      setOrderResult((previous) => {
+        if (
+          previous &&
+          String(previous.order_id) === String(data.order_id)
+        ) {
+          return {
+            ...previous,
+            ...data,
+          }
+        }
+
+        return previous
+      })
+
       setOrderIdInput(orderId)
       setShowCart(false)
       setSelectedRestaurant(null)
@@ -291,7 +306,7 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>🌿 Twiggy Genie</h2>
+        <h2>ðŸŒ¿ Twiggy Genie</h2>
         <p>Your food, your way.</p>
 
         <hr />
@@ -300,21 +315,21 @@ function App() {
           setShowCart(false)
           setTrackingOrder(null)
           setSelectedRestaurant(null)
-        }}>⌂ Home</p>
+        }}>âŒ‚ Home</p>
 
         <p onClick={() => {
           setShowCart(false)
           setTrackingOrder(null)
           searchRestaurants()
-        }}>🍽 Explore Restaurants</p>
+        }}>ðŸ½ Explore Restaurants</p>
 
-        <p onClick={viewCart}>🛒 My Cart</p>
+        <p onClick={viewCart}>ðŸ›’ My Cart</p>
 
         <p onClick={() => {
           setShowCart(false)
           setSelectedRestaurant(null)
           setTrackingOrder(null)
-        }}>📦 Track Order</p>
+        }}>ðŸ“¦ Track Order</p>
 
         <div className="tracking-input">
           <input
@@ -329,12 +344,12 @@ function App() {
         </div>
 
         <hr />
-        <p>👤 Guest User</p>
+        <p>ðŸ‘¤ Guest User</p>
       </aside>
 
       <main className="main-content">
         <header>
-          <h1>Welcome to Twiggy 🍃</h1>
+          <h1>Welcome to Twiggy ðŸƒ</h1>
           <p>Good food, good mood!</p>
         </header>
 
@@ -378,7 +393,7 @@ function App() {
         {token && (
           <>
             <section className="welcome">
-              <h2>🍃 What are you craving today?</h2>
+              <h2>ðŸƒ What are you craving today?</h2>
               <p>Tell Twiggy Genie what you love. We'll help you find it!</p>
 
               <div className="chat-input">
@@ -398,7 +413,7 @@ function App() {
 
             {showCart && (
               <section className="chat-section">
-                <h2>🛒 My Cart</h2>
+                <h2>ðŸ›’ My Cart</h2>
 
                 {cart?.items?.length ? (
                   <>
@@ -418,15 +433,15 @@ function App() {
                         <h3>{item.name}</h3>
                         <p>Dish ID: {item.dish_id}</p>
                         <p>Quantity: {item.quantity}</p>
-                        <p>Price: ₹{item.price}</p>
-                        <p>Subtotal: ₹{item.subtotal}</p>
+                        <p>Price: â‚¹{item.price}</p>
+                        <p>Subtotal: â‚¹{item.subtotal}</p>
                         <button onClick={() => removeCartItem(item.dish_id)}>
                           Remove
                         </button>
                       </div>
                     ))}
 
-                    <h2>Total: ₹{cart.total}</h2>
+                    <h2>Total: â‚¹{cart.total}</h2>
                     <button onClick={previewOrder}>Confirm Order</button>
                   </>
                 ) : (
@@ -437,10 +452,10 @@ function App() {
 
             {trackingOrder && (
               <section className="chat-section">
-                <h2>🚚 Order Tracking</h2>
+                <h2>ðŸšš Order Tracking</h2>
                 <h3>Order ID: {trackingOrder.order_id}</h3>
                 <h3>Current Status: {trackingOrder.status}</h3>
-                <p>Total: ₹{trackingOrder.total}</p>
+                <p>Total: â‚¹{trackingOrder.total}</p>
 
                 <h3>Delivery Progress</h3>
 
@@ -449,7 +464,7 @@ function App() {
 
                   return (
                     <p key={step}>
-                      {index <= currentIndex ? '✅' : '○'} {step.replaceAll('_', ' ')}
+                      {index <= currentIndex ? 'âœ…' : 'â—‹'} {step.replaceAll('_', ' ')}
                     </p>
                   )
                 })}
@@ -496,9 +511,9 @@ function App() {
 
                       <h3>{dish.name}</h3>
                       <p>Dish ID: {dish.id}</p>
-                      <p>₹{dish.price}</p>
+                      <p>â‚¹{dish.price}</p>
                       <p>{dish.veg_type}</p>
-                      <p>⭐ {dish.rating}</p>
+                      <p>â­ {dish.rating}</p>
 
                       <button onClick={() => addToCart(dish)}>
                         Add to Cart
@@ -511,13 +526,13 @@ function App() {
 
             {!showCart && !trackingOrder && !selectedRestaurant && (
               <section className="chat-section">
-                <h2>🍽 Explore Restaurants</h2>
+                <h2>ðŸ½ Explore Restaurants</h2>
 
                 {restaurants.map(restaurant => (
                   <div className="message" key={restaurant.id}>
                     <h3>{restaurant.name}</h3>
-                    <p>{restaurant.city} · {restaurant.cuisine}</p>
-                    <p>⭐ {restaurant.rating}</p>
+                    <p>{restaurant.city} Â· {restaurant.cuisine}</p>
+                    <p>â­ {restaurant.rating}</p>
                     <button onClick={() => openMenu(restaurant)}>
                       View Menu
                     </button>
@@ -528,12 +543,12 @@ function App() {
 
             {orderResult && (
               <section className="chat-section">
-                <h2>🎉 Order placed successfully!</h2>
+                <h2>ðŸŽ‰ Order placed successfully!</h2>
                 <h3>Order ID: {orderResult.order_id}</h3>
-                <p>Total: ₹{orderResult.total}</p>
+                <p>Total: â‚¹{orderResult.total}</p>
                 <p>Status: {orderResult.status}</p>
                 <button onClick={() => trackOrder(orderResult.order_id)}>
-                  🚚 Track This Order
+                  ðŸšš Track This Order
                 </button>
               </section>
             )}
@@ -545,4 +560,5 @@ function App() {
 }
 
 export default App
+
 
