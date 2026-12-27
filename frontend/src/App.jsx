@@ -1,6 +1,9 @@
-﻿
+
 import { useState } from 'react'
 import './App.css'
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const apiFetch = (path, options) => fetch(`${API_BASE_URL}${path}`, options)
 
 import biryaniImg from './assets/food/biryani.jpg'
 import dosaImg from './assets/food/dosa.jpg'
@@ -60,7 +63,7 @@ function App() {
 
   const createProfile = async () => {
     try {
-      const response = await fetch('/api/eval/token', {
+      const response = await apiFetch('/api/eval/token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -89,7 +92,7 @@ function App() {
       setShowCart(false)
       setTrackingOrder(null)
 
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/restaurants?city=${encodeURIComponent(city)}&search=${encodeURIComponent(searchText)}`,
         { headers }
       )
@@ -114,7 +117,7 @@ function App() {
       setShowCart(false)
       setTrackingOrder(null)
 
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/restaurants/${restaurant.id}/menu`,
         { headers }
       )
@@ -130,7 +133,7 @@ function App() {
 
   const addToCart = async (dish) => {
     try {
-      const response = await fetch('/api/cart/add', {
+      const response = await apiFetch('/api/cart/add', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -151,7 +154,7 @@ function App() {
 
   const viewCart = async () => {
     try {
-      const response = await fetch('/api/cart', { headers })
+      const response = await apiFetch('/api/cart', { headers })
       const data = await response.json()
       if (!response.ok) throw new Error(data.detail || 'Cart failed')
 
@@ -166,7 +169,7 @@ function App() {
 
   const removeCartItem = async (dishId) => {
     try {
-      const response = await fetch(`/api/cart/items/${dishId}`, {
+      const response = await apiFetch(`/api/cart/items/${dishId}`, {
         method: 'DELETE',
         headers,
       })
@@ -182,7 +185,7 @@ function App() {
 
   const previewOrder = async () => {
     try {
-      const response = await fetch('/api/orders/preview', {
+      const response = await apiFetch('/api/orders/preview', {
         method: 'POST',
         headers,
       })
@@ -196,12 +199,12 @@ function App() {
       }
 
       const confirmOrder = window.confirm(
-        `Order total: â‚¹${data.total}\nPlace this order?`
+        `Order total: ₹${data.total}\nPlace this order?`
       )
 
       if (!confirmOrder) return
 
-      const placeResponse = await fetch('/api/orders/place', {
+      const placeResponse = await apiFetch('/api/orders/place', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -240,7 +243,7 @@ function App() {
     try {
       setLoading(true)
 
-      const response = await fetch(`/api/orders/${orderId}`, {
+      const response = await apiFetch(`/api/orders/${orderId}`, {
         headers,
       })
 
@@ -263,7 +266,7 @@ function App() {
     if (!trackingOrder) return
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/orders/${trackingOrder.order_id}/advance`,
         { method: 'POST', headers }
       )
@@ -288,7 +291,7 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>ðŸŒ¿ Twiggy Genie</h2>
+        <h2>🌿 Twiggy Genie</h2>
         <p>Your food, your way.</p>
 
         <hr />
@@ -297,21 +300,21 @@ function App() {
           setShowCart(false)
           setTrackingOrder(null)
           setSelectedRestaurant(null)
-        }}>âŒ‚ Home</p>
+        }}>⌂ Home</p>
 
         <p onClick={() => {
           setShowCart(false)
           setTrackingOrder(null)
           searchRestaurants()
-        }}>ðŸ½ Explore Restaurants</p>
+        }}>🍽 Explore Restaurants</p>
 
-        <p onClick={viewCart}>ðŸ›’ My Cart</p>
+        <p onClick={viewCart}>🛒 My Cart</p>
 
         <p onClick={() => {
           setShowCart(false)
           setSelectedRestaurant(null)
           setTrackingOrder(null)
-        }}>ðŸ“¦ Track Order</p>
+        }}>📦 Track Order</p>
 
         <div className="tracking-input">
           <input
@@ -326,12 +329,12 @@ function App() {
         </div>
 
         <hr />
-        <p>ðŸ‘¤ Guest User</p>
+        <p>👤 Guest User</p>
       </aside>
 
       <main className="main-content">
         <header>
-          <h1>Welcome to Twiggy ðŸƒ</h1>
+          <h1>Welcome to Twiggy 🍃</h1>
           <p>Good food, good mood!</p>
         </header>
 
@@ -375,7 +378,7 @@ function App() {
         {token && (
           <>
             <section className="welcome">
-              <h2>ðŸƒ What are you craving today?</h2>
+              <h2>🍃 What are you craving today?</h2>
               <p>Tell Twiggy Genie what you love. We'll help you find it!</p>
 
               <div className="chat-input">
@@ -395,7 +398,7 @@ function App() {
 
             {showCart && (
               <section className="chat-section">
-                <h2>ðŸ›’ My Cart</h2>
+                <h2>🛒 My Cart</h2>
 
                 {cart?.items?.length ? (
                   <>
@@ -415,15 +418,15 @@ function App() {
                         <h3>{item.name}</h3>
                         <p>Dish ID: {item.dish_id}</p>
                         <p>Quantity: {item.quantity}</p>
-                        <p>Price: â‚¹{item.price}</p>
-                        <p>Subtotal: â‚¹{item.subtotal}</p>
+                        <p>Price: ₹{item.price}</p>
+                        <p>Subtotal: ₹{item.subtotal}</p>
                         <button onClick={() => removeCartItem(item.dish_id)}>
                           Remove
                         </button>
                       </div>
                     ))}
 
-                    <h2>Total: â‚¹{cart.total}</h2>
+                    <h2>Total: ₹{cart.total}</h2>
                     <button onClick={previewOrder}>Confirm Order</button>
                   </>
                 ) : (
@@ -434,10 +437,10 @@ function App() {
 
             {trackingOrder && (
               <section className="chat-section">
-                <h2>ðŸšš Order Tracking</h2>
+                <h2>🚚 Order Tracking</h2>
                 <h3>Order ID: {trackingOrder.order_id}</h3>
                 <h3>Current Status: {trackingOrder.status}</h3>
-                <p>Total: â‚¹{trackingOrder.total}</p>
+                <p>Total: ₹{trackingOrder.total}</p>
 
                 <h3>Delivery Progress</h3>
 
@@ -446,7 +449,7 @@ function App() {
 
                   return (
                     <p key={step}>
-                      {index <= currentIndex ? 'âœ…' : 'â—‹'} {step.replaceAll('_', ' ')}
+                      {index <= currentIndex ? '✅' : '○'} {step.replaceAll('_', ' ')}
                     </p>
                   )
                 })}
@@ -493,9 +496,9 @@ function App() {
 
                       <h3>{dish.name}</h3>
                       <p>Dish ID: {dish.id}</p>
-                      <p>â‚¹{dish.price}</p>
+                      <p>₹{dish.price}</p>
                       <p>{dish.veg_type}</p>
-                      <p>â­ {dish.rating}</p>
+                      <p>⭐ {dish.rating}</p>
 
                       <button onClick={() => addToCart(dish)}>
                         Add to Cart
@@ -508,13 +511,13 @@ function App() {
 
             {!showCart && !trackingOrder && !selectedRestaurant && (
               <section className="chat-section">
-                <h2>ðŸ½ Explore Restaurants</h2>
+                <h2>🍽 Explore Restaurants</h2>
 
                 {restaurants.map(restaurant => (
                   <div className="message" key={restaurant.id}>
                     <h3>{restaurant.name}</h3>
-                    <p>{restaurant.city} Â· {restaurant.cuisine}</p>
-                    <p>â­ {restaurant.rating}</p>
+                    <p>{restaurant.city} · {restaurant.cuisine}</p>
+                    <p>⭐ {restaurant.rating}</p>
                     <button onClick={() => openMenu(restaurant)}>
                       View Menu
                     </button>
@@ -525,12 +528,12 @@ function App() {
 
             {orderResult && (
               <section className="chat-section">
-                <h2>ðŸŽ‰ Order placed successfully!</h2>
+                <h2>🎉 Order placed successfully!</h2>
                 <h3>Order ID: {orderResult.order_id}</h3>
-                <p>Total: â‚¹{orderResult.total}</p>
+                <p>Total: ₹{orderResult.total}</p>
                 <p>Status: {orderResult.status}</p>
                 <button onClick={() => trackOrder(orderResult.order_id)}>
-                  ðŸšš Track This Order
+                  🚚 Track This Order
                 </button>
               </section>
             )}

@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import secrets
 
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import inspect, text
 from typing import Optional
@@ -17,6 +18,14 @@ app = FastAPI(
     title="Twiggy Genie API",
     description="Food ordering MCP commerce backend",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
