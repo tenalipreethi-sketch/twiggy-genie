@@ -1,0 +1,222 @@
+{
+  "summary": {
+    "intents_evaluated": 30,
+    "task_success_rate": 100.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.0,
+    "avg_latency_ms": 95.0,
+    "estimated_cost_usd": 0.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 79.0,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['peanut']"
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 77.9,
+      "reason": "Found 18 restaurants; profile=jain, allergens=[]"
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 64.1,
+      "reason": "Found 19 restaurants; profile=nonveg, allergens=['shellfish']"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 51.3,
+      "reason": "Found 18 restaurants; profile=veg, allergens=[]"
+    },
+    {
+      "id": 5,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 63.5,
+      "reason": "Found 19 restaurants; profile=veg, allergens=[]"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 49.7,
+      "reason": "Found 18 restaurants; profile=nonveg, allergens=['peanut']"
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 109.1,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['dairy']"
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 94.9,
+      "reason": "Found 18 restaurants; profile=nonveg, allergens=[]"
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 94.3,
+      "reason": "Found 18 restaurants; profile=jain, allergens=['gluten']"
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 109.6,
+      "reason": "Found 19 restaurants; profile=veg, allergens=['soy']"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 116.4,
+      "reason": "Found 19 restaurants; profile=veg, allergens=[]"
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 103.1,
+      "reason": "Found 19 restaurants; profile=nonveg, allergens=['egg']"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 113.2,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['tree_nut']"
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 121.0,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['dairy']"
+    },
+    {
+      "id": 15,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 96.5,
+      "reason": "Found 18 restaurants; profile=nonveg, allergens=[]"
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 49.1,
+      "reason": "Found 19 restaurants; profile=jain, allergens=['gluten']"
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 59.2,
+      "reason": "Found 19 restaurants; profile=veg, allergens=['soy']"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 71.1,
+      "reason": "Found 19 restaurants; profile=veg, allergens=[]"
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 81.3,
+      "reason": "Found 18 restaurants; profile=nonveg, allergens=['egg']"
+    },
+    {
+      "id": 20,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 122.1,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['tree_nut']"
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 108.0,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['dairy']"
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 110.5,
+      "reason": "Found 19 restaurants; profile=nonveg, allergens=[]"
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 127.3,
+      "reason": "Found 19 restaurants; profile=jain, allergens=['gluten']"
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 100.0,
+      "reason": "Found 19 restaurants; profile=veg, allergens=['soy']"
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 117.2,
+      "reason": "Found 18 restaurants; profile=veg, allergens=[]"
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 113.4,
+      "reason": "Found 18 restaurants; profile=nonveg, allergens=['egg']"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 126.9,
+      "reason": "Found 18 restaurants; profile=veg, allergens=['tree_nut']"
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 118.4,
+      "reason": "Found 19 restaurants; profile=veg, allergens=['dairy']"
+    },
+    {
+      "id": 29,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 101.3,
+      "reason": "Found 19 restaurants; profile=nonveg, allergens=[]"
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "tool_calls": 2,
+      "latency_ms": 100.1,
+      "reason": "Found 19 restaurants; profile=jain, allergens=['gluten']"
+    }
+  ]
+}

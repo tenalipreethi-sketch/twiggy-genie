@@ -1,0 +1,150 @@
+[
+  {
+    "id": "D0001",
+    "name": "Mysore Masala Dosa",
+    "status": "downloaded",
+    "file": "D0001.jpg",
+    "source_title": "File:Cheese mysore masala dosa.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cheese_mysore_masala_dosa.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kaushik AP",
+    "description": "One of the varieties of Indian dosa"
+  },
+  {
+    "id": "D0002",
+    "name": "Chettinad Chicken",
+    "status": "downloaded",
+    "file": "D0002.jpg",
+    "source_title": "File:BrownRice ChickenMeal-Home-AndhraPradesh-002.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BrownRice_ChickenMeal-Home-AndhraPradesh-002.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "M N Swarna",
+    "description": "A complete meal for chicken lovers with healthy brown rice, spicy chettinad chicken and sorrel chicken.Chettinad chicken is very famous dish in South Indian region.Sorrel(Gongura) chicken fry is very tasty and it is due to the flavour of leaves which makes the dish very tasty making you crave for the next time."
+  },
+  {
+    "id": "D0003",
+    "name": "Rava Upma",
+    "status": "downloaded",
+    "file": "D0003.jpg",
+    "source_title": "File:Delicious Indian breakfast Upma.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Delicious_Indian_breakfast_Upma.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Rahul Dhakate",
+    "description": "Upma a light and delicious South Indian snack prepared by Indian people as a breakfast item."
+  },
+  {
+    "id": "D0004",
+    "name": "Rava Upma",
+    "status": "downloaded",
+    "file": "D0004.jpg",
+    "source_title": "File:Grated carrot & Coriander Sprinkled Rawa Upma.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Grated_carrot_&_Coriander_Sprinkled_Rawa_Upma.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Asastikar",
+    "description": "Upma - makes the best &amp; ideal breakfast for most Indian families; especially Southern India and most parts of Western India. Made from 'Rawa' also known as 'Sooji'. Known as 'Semolina' in English. Rawa is the main ingredient in numerous foods, both sweet and savory dishes.  Laddoos are also made from Rawa."
+  },
+  {
+    "id": "D0005",
+    "name": "Idli Sambar",
+    "status": "downloaded",
+    "file": "D0005.jpg",
+    "source_title": "File:\"Authentic Idly Sambhar\".jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:\"Authentic_Idly_Sambhar\".jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Mahi Tatavarty",
+    "description": "Idli–sambar is a popular South Indian comfort food, known for its soft texture, aromatic spices, and rich flavors."
+  },
+  {
+    "id": "D0006",
+    "name": "Medu Vada",
+    "status": "downloaded",
+    "file": "D0006.jpg",
+    "source_title": "File:Crispy Golden Medu Vada Breakfast Platter with Steaming Sambar and Coconut Chutney.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Crispy_Golden_Medu_Vada_Breakfast_Platter_with_Steaming_Sambar_and_Coconut_Chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Compassfoodie",
+    "description": "Two golden-fried, ring-shaped lentil Medu Vadas with crisp exteriors and cloud-soft centers sit atop a vibrant banana leaf beside aromatic vegetable sambar and twin chutneys."
+  },
+  {
+    "id": "D0007",
+    "name": "Medu Vada",
+    "status": "downloaded",
+    "file": "D0007.jpg",
+    "source_title": "File:Food-Vada-1.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Food-Vada-1.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Sumit Surai",
+    "description": ""
+  },
+  {
+    "id": "D0008",
+    "name": "Masala Dosa (Regular)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0009",
+    "name": "Rava Upma (Regular)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0010",
+    "name": "Lemon Rice (Regular)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0011",
+    "name": "Idli Sambar (Combo)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0012",
+    "name": "Mysore Masala Dosa (Special)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0013",
+    "name": "Idli Sambar (Regular)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0014",
+    "name": "Chettinad Chicken (Special)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0015",
+    "name": "Lemon Rice (Special)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0016",
+    "name": "Chettinad Chicken (Special)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0017",
+    "name": "Medu Vada (Regular)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0018",
+    "name": "Masala Dosa (Combo)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0019",
+    "name": "Masala Dosa (Special)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0020",
+    "name": "Masala Dosa (Combo)",
+    "status": "downloaded",
+    "file": "D0020.jpg",
+    "source_title": "File:Mutton gravy.png",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mutton_gravy.png",
+    "license": "CC BY-SA 4.0",
+    "artist": " Keerthiga",
+    "description": "Mutton gravy is a most popular and favorite recipe for all non veg lovers. Here, Mutton gravy recipe is made by Chettinad cuisine method. In this method of cooking, we add homemade spice mixture. This spice enhances the taste of this recipe. This is taken as side dish for rice and even combined with idly and dosa. When stuffed inside dosa, it is termed as Kari dosa another wonderful recipe for breakfast.\nHere we cook washed mutton with shallot (where we add the equal amount of shallot and mutton). When it it cook for 15 minutes at medium flame, the mutton gets cooked well and water gets extracted from the combo.\nAfter then spices and garam masala are added and flame is turned off at required consistency.\n\nThis is one of the tempting recipes, which make us to eat more."
+  }
+]
