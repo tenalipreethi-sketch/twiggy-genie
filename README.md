@@ -42,3 +42,16 @@ The deterministic MCP integration smoke test was executed against all 40 dataset
 **Evaluation Scope:** This is an MCP integration smoke test. It verifies successful execution of the tested operations across 40 user profiles. It does not measure natural-language understanding, dietary or allergen enforcement, full order completion, or end-to-end agent accuracy.
 
 Detailed results are available in `evals/results.json`, with the summary in `evals/summary.md`.
+
+## Manual API Validation
+
+The following API safeguards were manually tested:
+
+1. Vegetarian users cannot add non-vegetarian dishes (HTTP 400).
+2. Allergen matching handles singular/plural peanut names correctly (HTTP 400).
+3. Orders above ₹2,000 require additional confirmation.
+4. Orders can be placed using a valid confirmation ID.
+5. Order tracking returns the correct order details.
+6. Reusing a confirmation ID is rejected (HTTP 400).
+
+These are manual API checks, separate from the 40-intent MCP integration smoke test.

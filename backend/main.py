@@ -20,6 +20,16 @@ app = FastAPI(
 )
 
 
+def normalize_allergen(value):
+    value = str(value).strip().lower()
+    aliases = {
+        "peanut": "peanuts",
+        "peanuts": "peanuts"
+    }
+    return aliases.get(value, value)
+
+
+
 # DATABASE TABLES AND SAFE MIGRATION
 Base.metadata.create_all(bind=engine)
 
@@ -188,11 +198,11 @@ def add_to_cart(
         raise HTTPException(400, "Non-vegetarian dishes are not allowed")
 
     user_allergens = {
-        a.strip().lower() for a in (user.allergens or [])
+        normalize_allergen(a) for a in (user.allergens or [])
     }
 
     dish_allergens = {
-        a.strip().lower() for a in (dish.allergens or [])
+        normalize_allergen(a) for a in (dish.allergens or [])
     }
 
     if user_allergens.intersection(dish_allergens):
@@ -339,10 +349,10 @@ def preview_order(
             )
 
         user_allergens = {
-            a.strip().lower() for a in (user.allergens or [])
+            normalize_allergen(a) for a in (user.allergens or [])
         }
         dish_allergens = {
-            a.strip().lower() for a in (dish.allergens or [])
+            normalize_allergen(a) for a in (dish.allergens or [])
         }
 
         if user_allergens.intersection(dish_allergens):
