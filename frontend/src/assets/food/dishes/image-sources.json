@@ -79,62 +79,74 @@
   {
     "id": "D0008",
     "name": "Masala Dosa (Regular)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0008.jpg"
   },
   {
     "id": "D0009",
     "name": "Rava Upma (Regular)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0009.jpg"
   },
   {
     "id": "D0010",
     "name": "Lemon Rice (Regular)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0010.jpg"
   },
   {
     "id": "D0011",
     "name": "Idli Sambar (Combo)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0011.jpg"
   },
   {
     "id": "D0012",
     "name": "Mysore Masala Dosa (Special)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0012.jpg"
   },
   {
     "id": "D0013",
     "name": "Idli Sambar (Regular)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0013.jpg"
   },
   {
     "id": "D0014",
     "name": "Chettinad Chicken (Special)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0014.jpg"
   },
   {
     "id": "D0015",
     "name": "Lemon Rice (Special)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0015.jpg"
   },
   {
     "id": "D0016",
     "name": "Chettinad Chicken (Special)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0016.jpg"
   },
   {
     "id": "D0017",
     "name": "Medu Vada (Regular)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0017.jpg"
   },
   {
     "id": "D0018",
     "name": "Masala Dosa (Combo)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0018.jpg"
   },
   {
     "id": "D0019",
     "name": "Masala Dosa (Special)",
-    "status": "not_found"
+    "status": "existing_unverified",
+    "file": "D0019.jpg"
   },
   {
     "id": "D0020",
@@ -146,5 +158,85 @@
     "license": "CC BY-SA 4.0",
     "artist": " Keerthiga",
     "description": "Mutton gravy is a most popular and favorite recipe for all non veg lovers. Here, Mutton gravy recipe is made by Chettinad cuisine method. In this method of cooking, we add homemade spice mixture. This spice enhances the taste of this recipe. This is taken as side dish for rice and even combined with idly and dosa. When stuffed inside dosa, it is termed as Kari dosa another wonderful recipe for breakfast.\nHere we cook washed mutton with shallot (where we add the equal amount of shallot and mutton). When it it cook for 15 minutes at medium flame, the mutton gets cooked well and water gets extracted from the combo.\nAfter then spices and garam masala are added and flame is turned off at required consistency.\n\nThis is one of the tempting recipes, which make us to eat more."
+  },
+  {
+    "id": "D0021",
+    "name": "Medu Vada (Large)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0022",
+    "name": "Idli Sambar (Regular)",
+    "status": "downloaded_needs_visual_check",
+    "file": "D0022.jpg",
+    "source_title": "File:Dosa Sambar Chutney.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dosa_Sambar_Chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Vedicankesh",
+    "description": "South Indian Idli Dosa"
+  },
+  {
+    "id": "D0023",
+    "name": "Lemon Rice (Combo)",
+    "status": "not_found"
+  },
+  {
+    "id": "D0024",
+    "name": "Lemon Rice (Special)",
+    "status": "downloaded_needs_visual_check",
+    "file": "D0024.jpg",
+    "source_title": "File:A traditional indian dish of bengal(pulao-mangsha with misti doi).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_traditional_indian_dish_of_bengal(pulao-mangsha_with_misti_doi).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Biprajitsen123",
+    "description": "The picture shows a traditional indian dish which is popular in bengal.It is commonly known as \"pulao-mangsha\"in bengali which means half-fried rice with mutton.The white portion is the fried rice made using basmati rice lightly fried in cow ghee with bay leaves and garam masala.Other vegetables such as carrot,beans,capsicums etc. are also added.The yellow dish is the mutton curry.It is usually consists of onion,garlic and green chilli paste fried in mustard oil along with bay leaves and garam masala.The white dish is misti doi(white curd with sugar) which is a very common bengali dish.All these are served with cucumber,lemon and salt in a banana leaf which is a traditional technique used to serve food.Though this dish is mainly of West Bengal but it is one of the most popular non veg Indian dish."
+  },
+  {
+    "id": "D0025",
+    "name": "Mysore Masala Dosa (Large)",
+    "status": "downloaded_needs_visual_check",
+    "file": "D0025.jpg",
+    "source_title": "File:Chef cooking Mysore masala dosa in Mysuru, July 2013.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chef_cooking_Mysore_masala_dosa_in_Mysuru,_July_2013.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Sunnya343",
+    "description": "Chef preparing Mysore  masala dosa  in Dosa Point restaurant in Mysuru, Karnataka, India. In the photo he is applying chutney powder."
+  },
+  {
+    "id": "D0026",
+    "name": "Chettinad Chicken",
+    "status": "downloaded_needs_visual_check",
+    "file": "D0026.jpg",
+    "source_title": "File:Chettinad Chicken Fry-Home-AndhraPradesh-005.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chettinad_Chicken_Fry-Home-AndhraPradesh-005.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "M N Swarna",
+    "description": "Chettinad chicken is very famous dish in South Indian region"
+  },
+  {
+    "id": "D0027",
+    "name": "Medu Vada",
+    "status": "not_found"
+  },
+  {
+    "id": "D0028",
+    "name": "Chettinad Chicken",
+    "status": "not_found"
+  },
+  {
+    "id": "D0029",
+    "name": "Medu Vada",
+    "status": "not_found"
+  },
+  {
+    "id": "D0030",
+    "name": "Idli Sambar",
+    "status": "downloaded_needs_visual_check",
+    "file": "D0030.jpg",
+    "source_title": "File:IDLI SAMBAR AND CHUTNEY 01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:IDLI_SAMBAR_AND_CHUTNEY_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Bajrang01",
+    "description": "It is South Indian cuisine . Famous dish of Tamil Nadu."
   }
 ]
