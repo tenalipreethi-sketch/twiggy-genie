@@ -1,6 +1,28 @@
-﻿# Architecture
+﻿# Twiggy Genie — System Architecture
 
-- **Commerce API (`backend/`)**: FastAPI + SQLAlchemy + SQLite (`POST /api/eval/token`, search/ETA filters, menus, carts, orders, lifecycle simulator).
-- **MCP Server (`mcp_server/server.py`)**: FastMCP over Streamable HTTP at `/mcp` with per-user Bearer auth and 8 tools.
-- **Genie Web App (`frontend/`)**: React + Vite UI for profile, search, cart, and order tracking.
-- **Evals (`evals/run_evals.py`)**: Runs 30 intents from `dataset/` and writes `evals/results.json` and `evals/summary.md`.
+## 1. Overview
+
+Twiggy Genie is an MCP-powered food ordering system that allows AI assistants and the web application to interact with restaurant discovery, menus, carts and order management.
+
+### Technology Stack
+
+- Backend: Python, FastAPI, SQLAlchemy
+- Database: SQLite
+- MCP: FastMCP, Streamable HTTP
+- Frontend: React, Vite
+- Dataset: 120 restaurants and 3,000 dishes across 6 Indian cities
+
+## 2. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    U[User] --> F[React + Vite Frontend]
+    A[AI Assistant / MCP Client] --> M[MCP Server]
+    F --> B[FastAPI Commerce API]
+    M -->|Authenticated REST requests| B
+    B --> G[Business Rules and Validation]
+    G --> D[(SQLite Database)]
+    B --> R[Order and Tracking Responses]
+    R --> F
+    R --> M
+    E[Evaluation Scripts] --> M
